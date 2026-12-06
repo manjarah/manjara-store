@@ -12,10 +12,10 @@
 <meta property="og:description" content="كلاسيك ومودرن، 5 تشطيبات، وتوصيل خلال 30 إلى 50 يومًا. اطلب وتابع تصنيع قطعتك.">
 <meta property="og:image" content="https://manjara-store.netlify.app/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1E3B30">
+<meta name="theme-color" content="#0E3B2E">
 <link rel="icon" href="mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@200;300;400;500&family=Alexandria:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;500;600;700&family=Readex+Pro:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a craftsman's showroom — warm, calm, confident; few hues and lots of air.
    IDEA: the workshop's lamp — every piece is shown under the customer's own light.
@@ -219,15 +219,131 @@ p,.lead{font-weight:300}
 
 .was{color:var(--mut);font-size:.8em;text-decoration-thickness:1px;margin-inline-start:4px}
 .offb{display:inline-block;font-style:normal;font-size:12px;font-weight:500;background:#8E2A22;color:#fff;border-radius:999px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle}
+
+/* =====================================================================
+   MAISON — تصميم فاخر: أبيض وأخضر غامق وذهبي، Markazi Text للعناوين وReadex Pro للنصوص
+   ===================================================================== */
+:root{--bg:#FFFFFF;--bg2:#F6F4EF;--soft:#F6F4EF;--wal:#0E3B2E;--gilt:#B08D57;--oak:#9A7A48;--ink:#141414;--mut:#6E6E68;--line:#E6E2D8;--serif:"Markazi Text","Readex Pro",serif;--sans:"Readex Pro",Tahoma,sans-serif}
+body{background:#fff;font:300 16px/1.85 var(--sans);color:var(--ink)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--wal);line-height:1.12;letter-spacing:0}
+h1{font-size:clamp(46px,6.6vw,96px)}h2{font-size:clamp(34px,4vw,56px)}h3{font-size:22px}
+b,strong{font-weight:500}p,.lead{font-weight:300}
+.band{padding:clamp(56px,8vw,110px) max(5vw,20px)}.band.soft,.alt{background:var(--soft)}
+.band>*{max-width:1280px}
+.kick{font-size:13.5px;color:var(--gilt);font-weight:400;margin:0 0 16px;letter-spacing:.01em}
+.sh{text-align:center;margin:0 auto clamp(30px,4vw,56px);max-width:720px}.sh p{color:var(--mut);margin:10px 0 0;font-size:16px}
+.more{text-align:center;margin:clamp(24px,3vw,40px) 0 0}
+/* buttons */
+.btn{min-height:52px;padding:0 30px;border-radius:0;border:1px solid var(--wal);font-weight:400;font-size:15px;letter-spacing:.01em;transition:background .2s,color .2s}
+.btn:hover{background:var(--wal);color:#fff}.btn.solid{background:var(--wal);color:#fff}.btn.solid:hover{background:#0A2C22}
+.btn.sm{min-height:42px;padding:0 18px}.btn.gold{background:var(--gilt);border-color:var(--gilt);color:#fff}
+/* announcement + header */
+.ann{background:var(--wal);color:#E9DFC9;font-size:12.5px;letter-spacing:.01em;padding:9px 16px;font-weight:300}.ann a{color:#D9BE8C;margin-inline-start:10px}
+header{background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hw{max-width:1360px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px max(4vw,20px);gap:20px;flex-wrap:nowrap}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none}
+.logo .wm{font-family:var(--serif);font-weight:600;font-size:40px;color:var(--wal)}
+.logo small{font-size:9px;letter-spacing:.55em;color:var(--gilt);margin-top:5px;margin-inline-start:.55em;font-weight:400;direction:ltr}
+.nav{margin:0;gap:clamp(14px,2vw,30px)}.nav a{padding:6px 0;font-size:14.5px;font-weight:400;color:var(--ink);border-radius:0;background:none!important;box-shadow:none!important}
+.nav a.on,.nav a:hover{color:var(--wal);box-shadow:inset 0 -1px 0 var(--gilt)!important}
+.hend{justify-self:end;margin:0;gap:clamp(12px,2vw,26px)}.hlink{font-size:14.5px;font-weight:400;color:var(--ink)}.hlink:hover{color:var(--wal)}
+.cartb{background:none;color:var(--ink);padding:0;min-height:auto;font-weight:400;font-size:14.5px;border-radius:0}
+.cartb span{background:var(--wal);color:#fff}
+/* images: soft plinth instead of lighting tint outside product view */
+.img{background:var(--soft);border-radius:0}.img::after{display:none}
+.img.ph img{object-fit:contain;mix-blend-mode:multiply}
+/* hero */
+.mh{background:var(--soft);padding:clamp(40px,6vw,90px) max(5vw,20px)}
+.mhw{max-width:1280px;margin:auto;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);align-items:center}
+.mtx h1{margin:0}.mtx .lead{font-size:18px;color:#46463F;max-width:30em;margin:26px 0 34px;line-height:1.95}
+.mfin{display:flex;align-items:center;gap:14px;margin-top:36px;color:var(--mut);font-size:13px;flex-wrap:wrap}
+.mfin .sw button{width:26px;height:26px;border:3px solid var(--soft);box-shadow:0 0 0 1px #0002}.mfin .sw button.on{box-shadow:0 0 0 1px var(--wal)}
+.mstage{display:flex;flex-direction:column;gap:18px}
+.mimg{position:relative;aspect-ratio:4/3.3}.mimg .img{position:absolute;inset:0;aspect-ratio:auto;background:transparent}
+.mimg .img img{width:100%;height:100%;object-fit:contain!important;mix-blend-mode:multiply;transition:opacity .45s}
+.mimg.ld .img img{opacity:0}
+.mcap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.mcap b{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--wal)}.mcap span{color:var(--mut);font-size:15px}
+.mstage .vthumbs{justify-content:flex-start;gap:10px}
+.mstage .vthumbs button{width:72px;aspect-ratio:1;border-radius:0;background:#fff;opacity:.6;outline:1px solid transparent;outline-offset:3px}
+.mstage .vthumbs button.on{opacity:1;outline-color:var(--wal)}.mstage .vthumbs button.on::before{background:var(--gilt);height:2px}
+.mstage .vthumbs .img{background:#fff}
+/* room tabs */
+.ttabs{display:inline-flex;gap:28px;margin-top:18px}.ttabs button{border:0;background:none;padding:6px 0;font-size:15px;color:var(--mut);font-weight:400;border-bottom:1px solid transparent}
+.ttabs button.on{color:var(--wal);border-bottom-color:var(--gilt)}
+.rooms{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:34px 22px}
+.room .img{aspect-ratio:4/5;border-radius:0}.room b{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--ink);margin-top:10px}.room span{color:var(--mut)}
+.room:hover b{color:var(--wal);text-decoration:none}
+/* craft */
+.mcraft{background:var(--wal);color:#E3DCCB;padding:clamp(56px,8vw,110px) max(5vw,20px)}
+.mcw{max-width:1280px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,96px);align-items:center}
+.mcph .img{background:#F6F4EF;aspect-ratio:1}.mct h2{color:#fff;margin-bottom:20px}.mct p{color:#D5CDBA;font-size:17px;max-width:32em}
+.mct ul{list-style:none;padding:0;margin:28px 0;display:grid;gap:18px}.mct li{border-inline-start:1px solid var(--gilt);padding-inline-start:18px;color:#CFC7B4}.mct li b{display:block;color:#fff;font-family:var(--serif);font-size:22px;font-weight:500}
+.mct .tiny{color:#AFA894}.mct a{color:#D9BE8C;text-decoration:underline;text-underline-offset:4px}
+/* product cards */
+.grid{gap:clamp(18px,2.4vw,32px) clamp(14px,2vw,28px)}.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{padding:0;gap:10px}.card .img{aspect-ratio:4/5}.card h3{font-family:var(--serif);font-size:23px;font-weight:500;color:var(--ink);margin-top:12px;padding:0}
+.card .mut{padding:0;font-size:13.5px}.pr{padding:0;font-size:14px}.pr b{font-family:var(--sans);font-size:15px;font-weight:400;color:var(--ink)}.card .sw{padding:0}
+.card:hover h3{color:var(--wal)}
+.sw button{width:22px;height:22px;border:2px solid #fff;box-shadow:0 0 0 1px #0002}.sw button.on{box-shadow:0 0 0 1px var(--wal)}
+.chips a{border-radius:0;border-color:var(--line)}.chips a.on{background:var(--wal);border-color:var(--wal);color:#fff}
+/* collections */
+.colls{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:26px}
+.coll{background:#fff;border-radius:0;padding:14px;border:0}.coll b{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--wal);margin-top:12px}
+.trio .img{border-radius:0;background:var(--soft)}
+/* service band + footer */
+.svc{background:#fff;color:var(--ink);border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) max(5vw,20px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);text-align:center}
+.svc h3{font-family:var(--serif);color:var(--wal);font-size:28px;font-weight:500;margin-bottom:6px}.svc p{color:var(--mut);margin:0;font-size:15px}.svc a{color:var(--wal);text-decoration:underline;text-underline-offset:4px}
+footer{background:var(--wal);color:#CFC7B4;padding:56px max(5vw,20px)}footer b{font-family:var(--serif);font-size:34px;font-weight:600;color:#fff}footer .flinks a{color:#E3DCCB}footer p{font-size:14px}
+/* product page */
+.crumb a{color:var(--gilt)}.info h1{font-size:clamp(36px,4vw,54px);font-weight:500}.info h1 small{font-family:var(--sans);font-size:15px}
+.vbox{border-radius:0;border:0;background:var(--soft)}.tabs button{border-radius:0;font-weight:400}.tabs button.on{background:none;color:var(--wal);box-shadow:inset 0 -1px 0 var(--gilt)}
+.sizes button{border-radius:0;font-weight:400}.sizes button.on{background:var(--wal);border-color:var(--wal)}
+.price b{font-family:var(--serif);font-size:40px;font-weight:500}
+.qty{border-radius:0}.feat i{border-radius:0;background:var(--soft)}
+.dim,.cust,.pnote{border-radius:0;background:var(--soft)}
+#vphoto{background:var(--soft)}#vphoto img{mix-blend-mode:multiply}
+/* cart, checkout, track */
+.line{border-radius:0;border-color:var(--line)}.line .img{border-radius:0}.sum{border-radius:0;background:var(--soft)}
+.ckf fieldset{border-radius:0}.ckf input,.ckf textarea,.tf input,.lnote{border-radius:0;background:#fff}
+.ckf legend,.sum h3{font-family:var(--serif);font-weight:500;font-size:24px}
+.pill{border-radius:0}.eta,.err{border-radius:0}
+.ono b{font-family:var(--serif);font-weight:500;font-size:40px}
+.seal{background:var(--wal);color:#D9BE8C}
+/* policy */
+.pol h2{font-size:32px}
+/* promo */
+.promo{font-weight:400;letter-spacing:.01em}.promo a{border-radius:0}
+.offb{border-radius:0}
+#toast{border-radius:0;background:var(--wal)}
+@media(max-width:1000px){.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.mhw,.mcw{grid-template-columns:1fr}.mstage{order:-1}.svc{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .hw{grid-template-columns:auto 1fr auto;padding:12px 16px;gap:12px}.logo{order:-1;align-items:flex-start}.logo .wm{font-size:30px}.logo small{font-size:8px}
+ .nav{order:3;grid-column:1/-1;width:100%;overflow-x:auto;gap:22px;padding-bottom:2px}.hend{grid-column:3;gap:14px}.hlink[href="#policy"]{display:none}
+ .mh{padding:24px 20px 44px}.mtx .lead{font-size:16px;margin:18px 0 24px}.mtx .row .btn{flex:1;padding:0 14px}
+ .mstage .vthumbs button{width:54px}.mcap b{font-size:22px}
+ .card h3{font-size:19px}.room b{font-size:20px}
+}
+
+[hidden]{display:none!important}
+.room .img,.card .img,.coll .img,.trio .img,.line .img,.mcph .img,.cat .img{background:var(--soft)}
+.room .img img,.card .img img,.coll .img img,.line .img img,.mcph .img img,.cat .img img{mix-blend-mode:multiply}
+.rooms{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+
+@media(max-width:760px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.mstage .vthumbs{gap:7px;flex-wrap:nowrap}.mstage .vthumbs button{width:auto;flex:1;max-width:58px}.svc{text-align:right}}
+
+.seg{border-radius:0;background:var(--soft)}.seg button{border-radius:0}.seg button.on{box-shadow:inset 0 -1px 0 var(--gilt);background:#fff}
+.sizes button[data-i=c]{border-color:var(--gilt);color:var(--oak)}
 </style>
 </head>
 <body>
 <div class="promo" id="promo" role="region" aria-label="إعلان" hidden><span id="promoT"></span><a id="promoA" hidden></a><button id="promoX" aria-label="إخفاء الإعلان">×</button></div>
-<p class="ann">كل قطعة تُصنع يدويًا بعد تأكيد طلبك، ويوصلك خلال 30 إلى 50 يومًا.<a href="#policy">اقرأ السياسات</a></p>
+<p class="ann">كل قطعة تُصنع يدويًا بعد تأكيد طلبك، ويوصلك خلال 30 إلى 50 يومًا<a href="#policy">اقرأ السياسات</a></p>
 <header><div class="hw">
- <a class="logo" href="#home" aria-label="منجرة — الرئيسية"><img src="logo.png" alt="منجرة MANJARA"></a>
- <nav class="nav"><a href="#home">الرئيسية</a><a href="#s-classic">الكلاسيك</a><a href="#s-modern">المودرن</a><a href="#c-coffeecorner">كوفي كورنر</a><a href="#policy">السياسات</a><a href="#track" data-api hidden>تتبع طلبك</a></nav>
- <div class="hend"><div class="seg sm" id="hdrLight" title="لون الإنارة"></div><a class="cartb" href="#cart">السلة <span id="cartN" hidden>0</span></a></div>
+ <nav class="nav" aria-label="الأقسام"><a href="#home">الرئيسية</a><a href="#s-classic">الكلاسيك</a><a href="#s-modern">المودرن</a><a href="#c-coffeecorner">كوفي كورنر</a><a href="#shop">كل القطع</a></nav>
+ <a class="logo" href="#home" aria-label="منجرة — الرئيسية"><span class="wm">منجرة</span><small>MANJARA</small></a>
+ <div class="hend"><div class="seg sm" id="hdrLight" title="لون الإنارة" hidden></div><a class="hlink" href="#track" data-api hidden>تتبع طلبك</a><a class="hlink" href="#policy">السياسات</a><a class="cartb" href="#cart">السلة <span id="cartN" hidden>0</span></a></div>
 </div></header>
 <main id="main"><section class="band"><h1>منجرة</h1><p class="mut">جارٍ تحميل المتجر…</p></section></main>
 <footer><div class="fw"><div><b>منجرة</b><p>أثاث كلاسيكي ومودرن يُصنع يدويًا بالمقاس. تقسيط مع تابي وتمارا.</p><p class="tiny">الأسعار في هذه النسخة تقديرية لحين اعتماد أسعار المنجرة.</p></div><nav class="flinks"><a href="#s-classic">الكلاسيك</a><a href="#s-modern">المودرن</a><a href="#policy">سياسة التصنيع والتوصيل</a><a href="#policy-refund">الإلغاء والاسترداد</a><a href="#track">تتبع طلبك</a><a href="#cart">السلة</a></nav></div></footer>

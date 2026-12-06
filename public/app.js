@@ -84,32 +84,33 @@ function card(it){return `<article class="card" data-sku="${it.sku}"><a href="#p
 function viewHome(){
  const VIC=['MJ-VAN-01','MJ-WRD-01','MJ-CFC-01','MJ-DIN-01','MJ-TVU-01','MJ-CTB-01'].filter(k=>BY[k]);
  const st={i:0,f:'vgreen'};const pc=k=>Object.assign(Object.create(BY[k]),{cur:st.f});
- main().innerHTML=`<section class="vit"><div class="vw">
- <div class="vtx"><h1>مجموعة فيكتوريا</h1>
- <p class="lead">نقوش مذهّبة وأقواس ناعمة تُنحت يدويًا في منجرتنا، وتُشطَّب باللون اللي تختاره ثم تُصنع على مقاس بيتك.</p>
- <p class="vnm"><b id="vName"></b><span id="vPr"></span></p>
- <div class="row"><a class="btn gold" id="vGo">شاهد القطعة</a><a class="btn ghost" href="#s-classic">كل قطع الكلاسيك</a></div>
- <span class="lbl">لون الخشب</span><div class="sw lg" id="vFin"></div></div>
- <div class="vstage"><div class="arch" id="vImg"></div><div class="vthumbs" id="vTh" role="group" aria-label="قطع مجموعة فيكتوريا">${VIC.map((k,i)=>`<button data-v="${i}" aria-label="${esc(BY[k].n)}">${img(pc(k))}</button>`).join('')}</div></div>
+ main().innerHTML=`<section class="mh"><div class="mhw">
+ <div class="mtx"><p class="kick">مجموعة فيكتوريا</p><h1>إرثٌ يُصنع<br>على مقاس بيتك</h1>
+ <p class="lead">نقوش تُنحت باليد، وأقواس ناعمة، وتشطيب تختاره بنفسك. قطع تُصنع لك وحدك، وتبقى جيلًا بعد جيل.</p>
+ <div class="row"><a class="btn solid" id="vGo">اكتشف القطعة</a><a class="btn" href="#s-classic">كل قطع الكلاسيك</a></div>
+ <div class="mfin"><div class="sw" id="vFin"></div><span>خمسة تشطيبات لكل قطعة</span></div></div>
+ <div class="mstage"><div class="mimg" id="vImg"></div>
+  <div class="mcap"><b id="vName"></b><span id="vPr"></span></div>
+  <div class="vthumbs" id="vTh" role="group" aria-label="قطع مجموعة فيكتوريا">${VIC.map((k,i)=>`<button data-v="${i}" aria-label="${esc(BY[k].n)}">${img(pc(k))}</button>`).join('')}</div></div>
  </div></section>
- <section class="band"><div class="hd"><h2>تسوّق حسب الغرفة</h2><div class="seg" id="stT"><button data-st="classic" class="on">كلاسيك</button><button data-st="modern">مودرن</button></div></div><div class="rooms" id="rooms"></div></section>
- <section class="band alt"><div class="craft"><a href="#p-MJ-BED-01">${img(Object.assign(Object.create(BY['MJ-BED-01']),{cur:'walnut'}))}</a>
- <div><h2>صُنعت باليد، نقشةً نقشة</h2><p>ما عندنا خط إنتاج. كل قطعة يبدأ حرفي المنجرة بنحتها بعد ما تأكد طلبك، وكل نقشة تُحفر وتُشطَّب بيد صبورة وبحب للصنعة.</p>
- <ul><li><b>خشب حقيقي</b>يُختار لوحًا لوحًا، وتعرّقه يختلف من قطعة لقطعة.</li><li><b>نقش يدوي</b>الزخارف تُحفر وتُذهَّب يدويًا، فتطلع لكل قطعة روحها الخاصة.</li><li><b>بمقاسك</b>تحدد الطول والعرض والارتفاع، ونصنعها لك أنت.</li></ul>
- <p class="tiny mut" style="margin-top:18px">لأن العمل يدوي، ممكن تلاحظ فرقًا بسيطًا في درجة اللون أو تفاصيل النقش عن الصور. <a href="#policy" style="color:var(--wal);text-decoration:underline">تفاصيل أكثر</a></p></div></div></section>
- <section class="band alt" style="padding-top:0"><div class="hd"><h2>المجموعات</h2><p class="mut">كل مجموعة بنفس الخشب والنقشة. ثلاث قطع أو أكثر من نفس المجموعة عليها خصم 10%.</p></div>
+ <section class="band"><div class="sh"><h2>تسوّق حسب الغرفة</h2><div class="ttabs" id="stT"><button data-st="classic" class="on">الكلاسيك</button><button data-st="modern">المودرن</button></div></div><div class="rooms" id="rooms"></div></section>
+ <section class="mcraft"><div class="mcw"><a class="mcph" href="#p-MJ-BED-01">${img(Object.assign(Object.create(BY['MJ-BED-01']),{cur:'walnut'}))}</a>
+ <div class="mct"><p class="kick">صنعة يدوية</p><h2>كل نقشةٍ تُنحت بحب</h2><p>ما عندنا خط إنتاج. كل قطعة يبدأ حرفي المنجرة بنحتها بعد ما تأكد طلبك، وتُحفر نقوشها وتُشطَّب بيد صبورة تحب الصنعة.</p>
+ <ul><li><b>خشب حقيقي</b>يُختار لوحًا لوحًا، وتعرّقه يختلف من قطعة لقطعة.</li><li><b>نقش يدوي</b>الزخارف تُحفر وتُذهَّب يدويًا، فلكل قطعة روحها.</li><li><b>بمقاسك</b>تحدد الطول والعرض والارتفاع، ونصنعها لك أنت.</li></ul>
+ <p class="tiny">لأن العمل يدوي، ممكن تلاحظ فرقًا بسيطًا في درجة اللون أو تفاصيل النقش عن الصور. <a href="#policy">تفاصيل أكثر</a></p></div></div></section>
+ <section class="band"><div class="sh"><h2>الأكثر طلبًا</h2><p>قطع اختارها عملاؤنا هذا الموسم</p></div><div class="grid g4">${['MJ-BED-02','MJ-CFC-01','MJ-MCON-01','MJ-WRD-02','MJ-MDIN-02','MJ-DSP-02','MJ-MBED-05','MJ-CAF-02'].filter(s=>BY[s]).map(s=>card(BY[s])).join('')}</div><p class="more"><a class="btn" href="#shop">كل القطع</a></p></section>
+ <section class="band soft"><div class="sh"><h2>المجموعات</h2><p>كل مجموعة بنفس الخشب والنقشة. ثلاث قطع أو أكثر من نفس المجموعة عليها خصم 10%.</p></div>
  <div class="colls">${Object.entries(COLL).map(([k,n])=>{const its=ALL.filter(i=>coll(i)===k);return its.length?`<a class="coll" href="#p-${its[0].sku}"><div class="trio">${its.slice(0,3).map(i=>img(i)).join('')}</div><b>مجموعة ${n}</b><span>${its.length} قطع</span></a>`:''}).join('')}</div></section>
- <section class="band"><div class="hd"><h2>الأكثر طلبًا</h2><a href="#shop">كل القطع</a></div><div class="grid">${['MJ-BED-02','MJ-CFC-01','MJ-MCON-01','MJ-WRD-02','MJ-MDIN-02','MJ-DSP-02','MJ-MBED-05','MJ-CAF-02'].filter(s=>BY[s]).map(s=>card(BY[s])).join('')}</div></section>
- <section class="band svc"><div><h3>من 30 إلى 50 يومًا</h3><p>مدة التصنيع والتوصيل من تأكيد الطلب، وقد تزيد في القطع الكبيرة أو المقاسات الخاصة. نبلغك بأي تغيير. <a href="#policy">سياسة التوصيل</a></p></div>
+ <section class="svc"><div><h3>من 30 إلى 50 يومًا</h3><p>مدة التصنيع والتوصيل من تأكيد الطلب، وقد تزيد في القطع الكبيرة أو المقاسات الخاصة. <a href="#policy">سياسة التوصيل</a></p></div>
  <div><h3>قسّطها على 4 دفعات</h3><p>ادفع مع تابي أو تمارا بدون فوائد.</p></div>
- <div><h3>على مقاس بيتك</h3><p>غيّر الأبعاد من صفحة القطعة، والسعر يتحدث مباشرة.</p></div></section>`;
+ <div><h3>على مقاس بيتك</h3><p>120 أو 160 أو 180 سم، أو مقاسك الخاص من صفحة القطعة.</p></div></section>`;
  const show=()=>{const k=VIC[st.i],it=pc(k),a=$('#vImg');a.classList.add('ld');a.innerHTML=img(it,'img');const im=$('img',a);const done=()=>requestAnimationFrame(()=>a.classList.remove('ld'));if(im){im.addEventListener('load',done,{once:true});setTimeout(done,600)}else done();
   $('#vName').textContent=BY[k].n;$('#vPr').innerHTML='من '+prH(fromPrice(BY[k]))+' ر.س';$('#vGo').href='#p-'+k;
   $('#vFin').innerHTML=finBtns(it);$$('#vTh button').forEach((b,i)=>{b.classList.remove('on');if(i===st.i){void b.offsetWidth;b.classList.add('on')}})};
  const rooms=s=>{$('#rooms').innerHTML=CATS.filter(c=>c.st===s).map(c=>`<a class="room" href="#c-${c.id}">${img(c.items[0])}<b>${esc(c.n)}</b><span>${c.items.length} قطع</span></a>`).join('');$$('#stT button').forEach(b=>b.classList.toggle('on',b.dataset.st===s))};
  /* تشغيل تلقائي: تنتقل القطعة كل 5 ثوانٍ، ويتوقف مؤقتًا عند تفاعل العميل أو إذا طلب الجهاز تقليل الحركة */
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let hold=0;clearInterval(window.__vt);
- if(!RM)window.__vt=setInterval(()=>{const a=$('#vImg');if(!a){clearInterval(window.__vt);return}if(document.hidden||Date.now()<hold||$('.vit:hover'))return;st.i=(st.i+1)%VIC.length;show()},5000);
+ if(!RM)window.__vt=setInterval(()=>{const a=$('#vImg');if(!a){clearInterval(window.__vt);return}if(document.hidden||Date.now()<hold||$('.mstage:hover'))return;st.i=(st.i+1)%VIC.length;show()},5000);
  main().onpointerdown=()=>{hold=Date.now()+15000};
  main().onclick=e=>{const v=e.target.closest('[data-v]');if(v){st.i=+v.dataset.v;show();return}
   const f=e.target.closest('#vFin [data-fin]');if(f){st.f=f.dataset.fin;show();$$('#vTh button').forEach((b,i)=>b.innerHTML=img(pc(VIC[i])));return}
