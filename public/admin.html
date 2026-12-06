@@ -6,13 +6,18 @@
 <meta name="robots" content="noindex">
 <title>لوحة المنجرة — الطلبات والتصنيع</title>
 <link rel="icon" href="mark.png">
+<link rel="manifest" href="admin.webmanifest">
+<meta name="theme-color" content="#1E3B30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="لوحة المنجرة">
+<link rel="apple-touch-icon" href="mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500&family=Alexandria:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F4F2EC;--bg2:#EAE7DE;--wal:#1E3B30;--gilt:#C9A66B;--oak:#A9844B;--ink:#18201C;--mut:#666D66;--line:#DAD6CA;--red:#a3261d;--amb:#8a5a00;--ok:#1f5b35}
 *{box-sizing:border-box}html,body{margin:0}
-body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
-h1,h2,h3{font-family:Amiri,serif;margin:0;line-height:1.25;color:var(--wal)}
+body{font-family:"Alexandria",system-ui,sans-serif;font-weight:400;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+h1,h2,h3{font-family:"Noto Kufi Arabic",sans-serif;font-weight:400;margin:0;line-height:1.25;color:var(--wal)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border:1.5px solid var(--wal);border-radius:999px;background:transparent;color:var(--wal);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
@@ -34,14 +39,14 @@ header .btn{border-color:#E9E2CF66;color:#F1EBDC}
 main{padding:18px 20px 60px;max-width:1500px;margin:0 auto}
 .kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:right;cursor:pointer}
-.kpi b{display:block;font-size:26px;font-family:Amiri,serif;color:var(--wal);line-height:1.1}.kpi span{font-size:13px;color:var(--mut)}
+.kpi b{display:block;font-size:26px;font-family:"Noto Kufi Arabic";font-weight:400;color:var(--wal);line-height:1.1}.kpi span{font-size:13px;color:var(--mut)}
 .kpi.on{border-color:var(--wal);box-shadow:inset 0 0 0 1px var(--wal)}.kpi.late b{color:var(--red)}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.bar input{max-width:320px}.bar select{width:auto}
 .view{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}.view button{border:0;background:none;padding:7px 14px;font-size:14px}.view button.on{background:var(--wal);color:#fff}
 /* board */
 .board{display:grid;grid-template-columns:repeat(6,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
 .col{background:var(--bg2);border-radius:14px;padding:10px;min-height:200px}
-.col h3{font-family:"IBM Plex Sans Arabic";font-size:14px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;margin:2px 4px 10px}
+.col h3{font-family:"Alexandria";font-size:14px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;margin:2px 4px 10px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;cursor:pointer;display:grid;gap:4px;text-align:right;width:100%;font-size:13.5px}
 .card:hover{border-color:var(--oak)}.card .t{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.card .t b{font-size:16px;color:var(--wal)}
 .card .it{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -60,7 +65,7 @@ td{padding:9px 10px;border-top:1px solid var(--bg2);font-size:14px;vertical-alig
 .pn .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:sticky;top:-18px;background:var(--bg);padding:8px 0;z-index:2;border-bottom:1px solid var(--line)}
 .pn h2{font-size:28px}.x{border:0;background:none;font-size:28px;line-height:1;padding:4px 8px;color:var(--mut)}
 .sec{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;margin-top:14px}
-.sec h3{font-family:"IBM Plex Sans Arabic";font-size:14px;font-weight:600;color:var(--mut);margin-bottom:10px}
+.sec h3{font-family:"Alexandria";font-size:14px;font-weight:600;color:var(--mut);margin-bottom:10px}
 .flow{display:flex;flex-wrap:wrap;gap:6px}.flow button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:13.5px}
 .flow button.on{background:var(--wal);color:#fff;border-color:var(--wal)}.flow button.past{background:#E3EBE6;border-color:#c7d6cc}.flow .cx{color:var(--red)}.flow .cx.on{background:var(--red);color:#fff;border-color:var(--red)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.grid2 label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
@@ -74,6 +79,11 @@ td{padding:9px 10px;border-top:1px solid var(--bg2);font-size:14px;vertical-alig
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:40;font-size:14px}
 .empty{padding:40px;text-align:center;color:var(--mut)}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(4,1fr)}.grid2{grid-template-columns:1fr}.ln{grid-template-columns:90px 1fr}.ph{width:90px}header h1{font-size:18px}}
+
+.pv{border-radius:10px;padding:10px 14px;text-align:center;font-weight:500;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.pv.gold{background:var(--gilt);color:var(--ink)}.pv.green{background:#2F5A47;color:#F4F2EC}.pv.red{background:#8E2A22;color:#fff}.pv.black{background:#121614;color:#E9D9B5}
+.pv i{font-style:normal;font-size:13px;padding:3px 12px;border-radius:999px;background:#fff;color:var(--ink)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:#fff;font-size:13.5px;cursor:pointer}.sw input{width:auto}
 /* أمر التصنيع للطباعة */
 #print{display:none}
 @media print{
@@ -104,6 +114,7 @@ td{padding:9px 10px;border-top:1px solid var(--bg2);font-size:14px;vertical-alig
 <div id="app" hidden>
 <header><img src="logo-light.png" alt=""><h1>الطلبات والتصنيع</h1><span class="sp"></span>
  <span class="live" id="live"><i></i><span>مباشر</span></span>
+ <button class="btn" id="promoB">شريط الإعلان</button>
  <button class="btn" id="notifB" hidden>فعّل التنبيهات</button>
  <button class="btn" id="out">خروج</button></header>
 <main>
@@ -243,6 +254,30 @@ function printWO(o){$('#print').innerHTML=`<div class="wo"><div class="top"><img
  <p style="font-size:9pt;margin-top:4mm">النقوش والزخارف حسب الصورة المرجعية والرسم التنفيذي للقطعة. راجع المقاس واللون قبل القص.</p>
  <div class="chk"><div>القص والتجهيز</div><div>النجارة والتجميع</div><div>النقش</div><div>التشطيب والدهان</div><div>الفحص النهائي</div></div></div>`;
  setTimeout(()=>window.print(),300)}
+
+
+/* شريط الإعلان في المتجر */
+const LINKS=[['','بدون زر'],['#shop','كل القطع'],['#s-classic','الكلاسيك'],['#s-modern','المودرن'],['#c-coffeecorner','كوفي كورنر'],['#c-bed','غرف النوم'],['#c-vanity','التسريحات'],['custom','رابط آخر...']];
+$('#promoB').onclick=async()=>{let p={};try{p=(await api('admin/settings')).promo||{}}catch(x){toast(x.message);return}
+ const known=LINKS.some(l=>l[0]===p.link);
+ $('#drawer').innerHTML=`<div class="dr" id="dr"><div class="pn" role="dialog" aria-label="شريط الإعلان"><div class="hd"><div><h2>شريط الإعلان</h2><p class="mut tiny">يظهر أعلى المتجر لكل الزوار. مناسب للخصومات والعروض والتنبيهات.</p></div><button class="x" id="cl" aria-label="إغلاق">×</button></div>
+ <div class="sec"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="pOn" style="width:auto" ${p.on?'checked':''}> إظهار الشريط في المتجر</label></div>
+ <div class="sec"><div class="grid2" style="grid-template-columns:1fr">
+  <label>نص الإعلان<input id="pT" maxlength="160" value="${esc(p.text||'')}" placeholder="مثال: خصم 15% على مجموعة فيكتوريا حتى نهاية الشهر"></label>
+  <label>الزر يودّي إلى<select id="pL">${LINKS.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label>
+  <label id="pCw" hidden>الرابط (يبدأ بـ # أو https://)<input id="pC" dir="ltr" value="${esc(known?'':p.link||'')}" placeholder="#p-MJ-VAN-01"></label>
+  <label>نص الزر<input id="pBt" maxlength="30" value="${esc(p.linkText||'')}" placeholder="تسوّق الآن"></label>
+  <label>ينتهي في (اختياري، يختفي تلقائيًا بعد هذا اليوم)<input type="date" id="pU" value="${esc(p.until||'')}"></label>
+  <div><span class="mut tiny">اللون</span><div class="sw" id="pS">${[['gold','ذهبي'],['green','أخضر'],['red','أحمر للتخفيضات'],['black','أسود']].map(([v,n])=>`<label><input type="radio" name="ps" value="${v}" ${(p.style||'gold')===v?'checked':''}> ${n}</label>`).join('')}</div></div></div></div>
+ <div class="sec"><h3>معاينة</h3><div class="pv" id="pv"></div></div>
+ <div class="acts" style="margin-top:14px"><button class="btn solid" id="pSave">حفظ ونشر</button><a class="btn" href="/" target="_blank" rel="noopener">افتح المتجر</a></div></div></div>`;
+ $('#pL').value=known?(p.link||''):'custom';
+ const pv=()=>{$('#pCw').hidden=$('#pL').value!=='custom';const st=($('#pS input:checked')||{}).value||'gold';const el=$('#pv');el.className='pv '+st;
+  el.innerHTML=`<span>${esc($('#pT').value||'نص الإعلان')}</span>${$('#pL').value?`<i>${esc($('#pBt').value||'تسوّق الآن')}</i>`:''}`};
+ $('#dr').oninput=pv;$('#dr').onchange=pv;pv();
+ const close=()=>{$('#drawer').innerHTML=''};$('#cl').onclick=close;$('#dr').onclick=e=>{if(e.target.id==='dr')close()};
+ $('#pSave').onclick=async()=>{const link=$('#pL').value==='custom'?$('#pC').value.trim():$('#pL').value;
+  try{await api('admin/settings',{method:'PUT',body:JSON.stringify({promo:{on:$('#pOn').checked,text:$('#pT').value,link,linkText:$('#pBt').value,until:$('#pU').value,style:($('#pS input:checked')||{}).value}})});toast($('#pOn').checked?'انحفظ الإعلان ويظهر في المتجر خلال دقيقة':'انحفظ، والشريط مخفي');close()}catch(x){toast(x.message)}}};
 
 if(TOKEN)start();else $('#login').hidden=false;
 </script>

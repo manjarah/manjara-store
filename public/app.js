@@ -323,5 +323,12 @@ $('#hdrLight').innerHTML=lightBtns();
 try{const l=localStorage.getItem('mj-light');if(LIGHTS[l])LIGHT=l}catch(e){}
 window.addEventListener('hashchange',route);setLight(LIGHT);badge();
 if(new URLSearchParams(location.search).get('pay'))payReturn();else route();
+apiReady.then(a=>{if(a)loadPromo();});
+/* شريط الإعلان: نصه ورابطه ولونه من لوحة المنجرة */
+async function loadPromo(){try{const r=await fetch('/api/settings',{cache:'no-store'});if(!r.ok)return;const{promo:p}=await r.json();
+ if(!p||!p.on||!p.text||(p.until&&new Date(p.until+'T23:59:59')<new Date()))return;const k='mj-promo-x:'+p.text;try{if(sessionStorage.getItem(k))return}catch(e){}
+ const el=$('#promo');el.className='promo '+(p.style||'gold');$('#promoT').textContent=p.text;const a=$('#promoA');
+ if(p.link&&/^(#|https:\/\/)/.test(p.link)){a.href=p.link;a.textContent=p.linkText||'تسوّق الآن';a.hidden=false;if(p.link.startsWith('https://')){a.target='_blank';a.rel='noopener'}}
+ $('#promoX').onclick=()=>{el.hidden=true;try{sessionStorage.setItem(k,'1')}catch(e){}};el.hidden=false}catch(e){}}
 apiReady.then(a=>{$$('[data-api]').forEach(e=>e.hidden=!a);if(a){const h=location.hash.slice(1);if(/^(cart|checkout|track)/.test(h)&&!new URLSearchParams(location.search).get('pay'))route()}});
 }

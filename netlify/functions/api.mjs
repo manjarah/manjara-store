@@ -195,6 +195,14 @@ export default async (req) => {
       wa: env('PUBLIC_WA') || null, admin: !!secret(),
     });
 
+    /* إعدادات عامة يقرأها المتجر (شريط الإعلان) */
+    if (path === 'settings' && m === 'GET') {
+      const { data } = await store().getJSON('meta-settings');
+      return new Response(JSON.stringify({ promo: data?.promo || null }), {
+        headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=30' },
+      });
+    }
+
     /* إنشاء طلب من المتجر */
     if (path === 'orders' && m === 'POST') {
       const b = await req.json().catch(() => null);
@@ -280,6 +288,26 @@ export default async (req) => {
           out.push(...part.filter(Boolean));
         }
         return json({ orders: out, statuses: STATUS, pays: PAY, sheens: SHEEN, now: new Date().toISOString() });
+      }
+      if (path === 'admin/settings' && m === 'GET') {
+        const { data } = await s.getJSON('meta-settings');
+        return json(data || {});
+      }
+      if (path === 'admin/settings' && m === 'PUT') {
+        const b = await req.json().catch(() => ({}));
+        const p = b.promo || {};
+        const link = clean(p.link, 300);
+        const promo = {
+          on: !!p.on, text: clean(p.text, 160), linkText: clean(p.linkText, 30),
+          link: /^(#[\w-]*|https:\/\/\S+)$/.test(link) ? link : '',
+          style: ['gold', 'green', 'red', 'black'].includes(p.style) ? p.style : 'gold',
+          until: /^\d{4}-\d{2}-\d{2}$/.test(p.until || '') ? p.until : '',
+          updatedAt: new Date().toISOString(),
+        };
+        if (promo.on && !promo.text) return bad('اكتب نص الإعلان');
+        const { data } = await s.getJSON('meta-settings');
+        await s.setJSON('meta-settings', { ...(data || {}), promo });
+        return json({ promo });
       }
       const mm = path.match(/^admin\/orders\/(\d+)$/);
       if (mm && m === 'GET') {

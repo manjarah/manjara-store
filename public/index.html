@@ -15,17 +15,17 @@
 <meta name="theme-color" content="#1E3B30">
 <link rel="icon" href="mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@200;300;400;500&family=Alexandria:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a craftsman's showroom — warm, calm, confident; few hues and lots of air.
    IDEA: the workshop's lamp — every piece is shown under the customer's own light.
    PICTURE: the hero piece on a lit stage; the glow and the wood change live with the light and finish chosen.
    COLOUR and TYPE: brand cream #FBF7F1 ground, walnut #3B2414 dominant, oak #C8925A accent, charcoal text; Mada throughout.
    LAYOUT: sticky header with the cream logo; full-width bands; product page = big 3D viewer beside a calm options column, stacking on phones. */
-:root{color-scheme:light;--bg:#F4F2EC;--bg2:#EAE7DE;--wal:#1E3B30;--oak:#A9844B;--gilt:#C9A66B;--ink:#18201C;--mut:#666D66;--line:#DAD6CA;--serif:Amiri,"Times New Roman",serif;--lt:#ffe7cf;--ltbg:#f8efe3}
+:root{color-scheme:light;--bg:#F4F2EC;--bg2:#EAE7DE;--wal:#1E3B30;--oak:#A9844B;--gilt:#C9A66B;--ink:#18201C;--mut:#666D66;--line:#DAD6CA;--serif:"Noto Kufi Arabic","Alexandria",sans-serif;--lt:#ffe7cf;--ltbg:#f8efe3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.8 "Alexandria",Tahoma,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;color:inherit}
 h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance;color:var(--wal)}
@@ -197,9 +197,29 @@ footer{background:#152A22}footer .fw{align-items:flex-start}.flinks{display:flex
 .eta{background:var(--bg2);border-radius:10px;padding:12px 14px;margin:0}.eta b{color:var(--wal)}
 .mysr-form{margin-top:12px}
 @media(max-width:700px){.tf{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:14px}.steps li{text-align:right;padding:0 38px 0 0;min-height:26px}.steps li::before{right:0;transform:none}.steps li::after{top:28px;right:12px;width:2px;height:calc(100% - 14px)}}
+
+/* خطوط فاخرة: كوفي رفيع للعناوين وAlexandria خفيف للنصوص */
+h1,h2{font-weight:300;line-height:1.35}h1{font-size:clamp(32px,4.6vw,56px)}
+.vtx h1{font-weight:200}
+h3,.vnm b,.svc h3,.coll b,footer b,.ckf legend,.sum h3,.ono b,.thd h2{font-family:var(--serif);font-weight:400}
+.price b{font-family:var(--serif);font-weight:400}
+b,strong{font-weight:500}.btn,.nav a,.cartb,.tabs button,.seg button.on,.lbl b,.hd>a,.pill,.steps b,.ckf label,.tf label{font-weight:500}
+p,.lead{font-weight:300}
+
+/* شريط الإعلانات (يُدار من لوحة المنجرة) */
+.promo{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px 48px;text-align:center;font-size:15px;font-weight:500;background:var(--gilt);color:var(--ink)}
+.promo.green{background:#2F5A47;color:#F4F2EC}.promo.red{background:#8E2A22;color:#fff}.promo.black{background:#121614;color:#E9D9B5}
+.promo a{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:13.5px;text-decoration:none}
+.promo.green a,.promo.red a,.promo.black a{background:#fff;color:var(--ink)}
+.promo button{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer}
+.promo button:hover{background:#0001}
+
+.nav a{flex:none}.promo,.ann{margin:0}
+@media(max-width:600px){.promo{font-size:13.5px;padding:8px 44px;gap:8px;line-height:1.6}.promo a{min-height:28px;font-size:12.5px;padding:0 12px}.tabs button{font-size:14px;padding:8px 10px}.ann{font-size:12.5px}}
 </style>
 </head>
 <body>
+<div class="promo" id="promo" role="region" aria-label="إعلان" hidden><span id="promoT"></span><a id="promoA" hidden></a><button id="promoX" aria-label="إخفاء الإعلان">×</button></div>
 <p class="ann">كل قطعة تُصنع يدويًا بعد تأكيد طلبك، ويوصلك خلال 30 إلى 50 يومًا.<a href="#policy">اقرأ السياسات</a></p>
 <header><div class="hw">
  <a class="logo" href="#home" aria-label="منجرة — الرئيسية"><img src="logo.png" alt="منجرة MANJARA"></a>
