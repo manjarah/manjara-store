@@ -196,8 +196,8 @@ function viewShop(id,st){st=st||(id?CAT[id].st:'');const pool=st?CATS.filter(c=>
 function viewProduct(it){it.sheen=it.sheen||'matte';const c=CAT[it.sec],cl=coll(it),set=cl?ALL.filter(i=>coll(i)===cl&&i!==it):[];
  const rng=k=>{const v=it.s.map(r=>r[k]);return[Math.max(20,Math.round(Math.min(...v)*.8/5)*5),Math.round(Math.max(...v)*1.25/5)*5]};
  main().innerHTML=`<section class="band pp"><p class="crumb"><a href="#home">الرئيسية</a> / <a href="#c-${c.id}">${esc(c.n)}</a> / ${esc(it.n)}</p>
- <div class="pg"><div class="view"><div class="tabs" ${anyPhoto(it)?'hidden':''}>${anyPhoto(it)?'<button data-tab="photo">الصورة الحقيقية</button>':'<button data-tab="3d">مجسم 3D</button><button data-tab="draw">الرسم الأمامي</button>'}</div>
-  <div class="vbox" id="vbox"><div id="v3"></div><div id="vdraw" hidden></div>${anyPhoto(it)?`<figure id="vphoto" hidden><img ${srcAttr(anyPhoto(it))} alt="${esc(it.n)}"><figcaption id="phcap"></figcaption></figure>`:''}<p class="vmsg" id="vmsg" hidden></p></div>
+ <div class="pg"><div class="view"><div class="tabs">${anyPhoto(it)?'<button data-tab="photo">الصورة الحقيقية</button><button data-tab="3d">مجسم 3D تقريبي</button>':'<button data-tab="3d">مجسم 3D تقريبي</button><button data-tab="draw">الرسم الأمامي</button>'}</div>
+  <div class="vbox" id="vbox"><div id="v3"><p class="v3note">مجسم تقريبي لتوضيح الحجم والأبعاد فقط، ولا يعكس تفاصيل القطعة ونقوشها. التفاصيل الحقيقية في الصورة.</p></div><div id="vdraw" hidden></div>${anyPhoto(it)?`<figure id="vphoto" hidden><img ${srcAttr(anyPhoto(it))} alt="${esc(it.n)}"><figcaption id="phcap"></figcaption></figure>`:''}<p class="vmsg" id="vmsg" hidden></p></div>
   <div class="vtools"><div class="seg sm" id="vv"><button data-v="iso">زاوية</button><button data-v="front">أمام</button><button data-v="side">جانب</button><button data-v="top">فوق</button><button data-v="auto" class="on">دوران</button></div>
   <button class="btn sm" id="dimB">الأبعاد على المجسم</button><button class="btn sm solid" id="arB">جرّبها في غرفتك</button></div>
   <p class="mut tiny" id="vhint">اسحب للتدوير، وقرّب بإصبعين أو بعجلة الماوس.</p></div>
