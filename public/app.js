@@ -63,8 +63,11 @@ let CART=[];try{CART=JSON.parse(localStorage.getItem('mj-cart')||'[]')}catch(e){
 CART.forEach(l=>{const it=BY[l.sku];if(l.si==null&&!l.custom)l.si=it?Math.max(0,it.s.findIndex(r=>r[0]===l.lab)):0;l.sheen=l.sheen||'matte';l.note=l.note||''});
 const save=()=>{try{localStorage.setItem('mj-cart',JSON.stringify(CART))}catch(e){}badge()};
 function badge(){const n=CART.reduce((a,l)=>a+l.q,0);$('#cartN').textContent=n;$('#cartN').hidden=!n}
+let AUTO=0;// نسبة الخصم التلقائي الفعّال (من الخادم)
+const dp=v=>Math.round(v*(1-AUTO/100));
+const prH=v=>AUTO?`<b>${fmt(dp(v))}</b> <s class="was">${fmt(v)}</s>`:`<b>${fmt(v)}</b>`;
 function totals(){const byC={};CART.forEach(l=>{const c=coll(BY[l.sku]);if(c){byC[c]=byC[c]||new Set();byC[c].add(l.sku)}});
-  let sub=0,disc=0;CART.forEach(l=>{const t=l.unit*l.q;sub+=t;const c=coll(BY[l.sku]);if(c&&byC[c].size>=3)disc+=t*.1});return{sub,disc,tot:sub-disc}}
+  let sub=0,disc=0;CART.forEach(l=>{const t=l.unit*l.q;sub+=t;const c=coll(BY[l.sku]);if(c&&byC[c].size>=3)disc+=t*.1});disc=Math.round(disc);const ad=AUTO?Math.round((sub-disc)*AUTO/100):0;return{sub,disc,ad,tot:sub-disc-ad}}
 function addToCart(it,q){const [lab,W,D,H]=dims(it),sh=it.sheen||'matte',key=[it.sku,it.cur,sh,W,D,H].join('|');const ex=CART.find(l=>l.key===key);
   if(ex)ex.q+=q;else CART.push({key,sku:it.sku,cur:it.cur,sheen:sh,lab,W,D,H,si:it.custom?null:it.si,custom:!!it.custom,unit:price(it),q,note:''});save();toast(`انضافت ${it.n} للسلة`)}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
@@ -77,7 +80,7 @@ const finBtns=it=>SHOW.map(k=>`<button data-fin="${k}" title="${FIN[k].n}" aria-
 
 /* ---------- views ---------- */
 const main=()=>$('#main');
-function card(it){return `<article class="card" data-sku="${it.sku}"><a href="#p-${it.sku}" class="ca">${img(it)}<h3>${esc(it.n)}</h3><p class="mut">${esc(it.d)}</p><p class="pr">من <b>${fmt(fromPrice(it))}</b> ر.س</p></a><div class="sw">${finBtns(it)}</div></article>`}
+function card(it){return `<article class="card" data-sku="${it.sku}"><a href="#p-${it.sku}" class="ca">${img(it)}<h3>${esc(it.n)}</h3><p class="mut">${esc(it.d)}</p><p class="pr">من ${prH(fromPrice(it))} ر.س</p></a><div class="sw">${finBtns(it)}</div></article>`}
 function viewHome(){
  const VIC=['MJ-VAN-01','MJ-WRD-01','MJ-CFC-01','MJ-DIN-01','MJ-TVU-01','MJ-CTB-01'].filter(k=>BY[k]);
  const st={i:0,f:'vgreen'};const pc=k=>Object.assign(Object.create(BY[k]),{cur:st.f});
@@ -101,7 +104,7 @@ function viewHome(){
  <div><h3>قسّطها على 4 دفعات</h3><p>ادفع مع تابي أو تمارا بدون فوائد.</p></div>
  <div><h3>على مقاس بيتك</h3><p>غيّر الأبعاد من صفحة القطعة، والسعر يتحدث مباشرة.</p></div></section>`;
  const show=()=>{const k=VIC[st.i],it=pc(k),a=$('#vImg');a.classList.add('ld');a.innerHTML=img(it,'img');const im=$('img',a);const done=()=>requestAnimationFrame(()=>a.classList.remove('ld'));if(im){im.addEventListener('load',done,{once:true});setTimeout(done,600)}else done();
-  $('#vName').textContent=BY[k].n;$('#vPr').textContent='من '+fmt(fromPrice(BY[k]))+' ر.س';$('#vGo').href='#p-'+k;
+  $('#vName').textContent=BY[k].n;$('#vPr').innerHTML='من '+prH(fromPrice(BY[k]))+' ر.س';$('#vGo').href='#p-'+k;
   $('#vFin').innerHTML=finBtns(it);$$('#vTh button').forEach((b,i)=>{b.classList.remove('on');if(i===st.i){void b.offsetWidth;b.classList.add('on')}})};
  const rooms=s=>{$('#rooms').innerHTML=CATS.filter(c=>c.st===s).map(c=>`<a class="room" href="#c-${c.id}">${img(c.items[0])}<b>${esc(c.n)}</b><span>${c.items.length} قطع</span></a>`).join('');$$('#stT button').forEach(b=>b.classList.toggle('on',b.dataset.st===s))};
  /* تشغيل تلقائي: تنتقل القطعة كل 5 ثوانٍ، ويتوقف مؤقتًا عند تفاعل العميل أو إذا طلب الجهاز تقليل الحركة */
@@ -115,7 +118,7 @@ function viewHome(){
 
 /* ---------- إتمام الطلب (يرسل الطلب مباشرة للوحة المنجرة) ---------- */
 const sumBox=T=>`<div class="sum"><h3>ملخص الطلب</h3>${CART.map(l=>`<p><span>${esc(BY[l.sku].n)} × ${l.q}<small class="mut tiny">${FIN[l.cur].n}، ${SHEEN[l.sheen]} · ${l.W}×${l.D}×${l.H} سم</small></span><b>${fmt(l.unit*l.q)}</b></p>`).join('')}
- <p class="sub2"><span>المجموع</span><b>${fmt(T.sub)} ر.س</b></p>${T.disc?`<p class="ok"><span>خصم الطقم 10%</span><b>−${fmt(T.disc)} ر.س</b></p>`:''}<p class="tot"><span>الإجمالي</span><b>${fmt(T.tot)} ر.س</b></p><p class="mut tiny">رسوم التوصيل والتركيب تتحدد حسب مدينتك ونبلغك فيها قبل التأكيد.</p></div>`;
+ <p class="sub2"><span>المجموع</span><b>${fmt(T.sub)} ر.س</b></p>${T.disc?`<p class="ok"><span>خصم الطقم 10%</span><b>−${fmt(T.disc)} ر.س</b></p>`:''}${T.ad?`<p class="ok"><span>خصم لفترة محدودة ${AUTO}%</span><b>−${fmt(T.ad)} ر.س</b></p>`:''}<p class="tot"><span>الإجمالي</span><b>${fmt(T.tot)} ر.س</b></p><p class="mut tiny">رسوم التوصيل والتركيب تتحدد حسب مدينتك ونبلغك فيها قبل التأكيد.</p></div>`;
 function viewCheckout(){if(!CART.length){location.hash='#cart';return}if(!API){viewCart();return}const T=totals();let cu={};try{cu=JSON.parse(localStorage.getItem('mj-cust')||'{}')}catch(e){}
  const f=(n,l,a='',x='')=>`<label>${l}<input name="${n}" value="${esc(cu[n]||'')}" ${a}></label>${x}`;
  main().innerHTML=`<section class="band cartv"><p class="crumb"><a href="#cart">السلة</a> / إتمام الطلب</p><h1>إتمام الطلب</h1><div class="cgrid"><form class="ckf" id="ck" novalidate>
@@ -157,7 +160,7 @@ function renderTrack(d){const ix=FLOW.findIndex(f=>f[0]===d.status),at=s=>(d.his
  ${d.status==='cancelled'?'<p class="pnote">هذا الطلب ملغي. لأي استفسار تواصل معنا على واتساب.</p>':`<ol class="steps">${FLOW.map(([k,t],i)=>`<li class="${i<ix?'done':i===ix?'cur':''}"><b>${t}</b>${at(k)?`<small>${dAr(at(k))}</small>`:''}</li>`).join('')}</ol>
  <p class="eta">${d.status==='delivered'?'وصلتك القطعة، نتمنى تعجبك.':`موعد التسليم المتوقع: <b>${dAr(d.dueDate)}</b>${d.status==='new'?' (تقديري، يتحدد بعد التأكيد)':''}`}</p>`}
  <div class="lines">${d.lines.map(l=>{const it=BY[l.sku];const v=it?Object.assign(Object.create(it),{cur:l.fin,s:[[l.size,l.W,l.D,l.H]],si:0}):null;return `<div class="line">${v?img(v):''}<div><b>${esc(l.name)}</b><p class="mut tiny">${esc(l.finName)}، ${esc(l.sheenName)} · ${esc(l.size)} ${l.W}×${l.D}×${l.H} سم · الكمية ${l.q}</p></div><div class="lp"><b>${fmt(l.total)}</b> ر.س</div></div>`}).join('')}</div>
- <div class="sum"><p><span>المجموع</span><b>${fmt(d.sub)} ر.س</b></p>${d.disc?`<p class="ok"><span>خصم الطقم</span><b>−${fmt(d.disc)} ر.س</b></p>`:''}${d.deliveryFee?`<p><span>التوصيل والتركيب</span><b>${fmt(d.deliveryFee)} ر.س</b></p>`:''}<p class="tot"><span>الإجمالي</span><b>${fmt(d.total+d.deliveryFee)} ر.س</b></p>
+ <div class="sum"><p><span>المجموع</span><b>${fmt(d.sub)} ر.س</b></p>${d.disc?`<p class="ok"><span>خصم الطقم</span><b>−${fmt(d.disc)} ر.س</b></p>`:''}${d.autoDisc?`<p class="ok"><span>خصم لفترة محدودة ${d.autoPct}%</span><b>−${fmt(d.autoDisc)} ر.س</b></p>`:''}${d.deliveryFee?`<p><span>التوصيل والتركيب</span><b>${fmt(d.deliveryFee)} ر.س</b></p>`:''}<p class="tot"><span>الإجمالي</span><b>${fmt(d.total+d.deliveryFee)} ر.س</b></p>
  <p><span>حالة الدفع</span><b>${esc(d.payName)}</b></p>${d.paidAmount?`<p><span>المدفوع</span><b>${fmt(d.paidAmount)} ر.س</b></p>`:''}
  ${d.canPay?`<button class="btn solid wide" id="payB">ادفع ${fmt(d.due)} ر.س الآن</button><p class="mut tiny">مدى، Apple Pay، البطاقات الائتمانية، وSTC Pay.</p><div class="mysr-form" id="payF"></div>`:d.status==='new'?'<p class="mut tiny">الدفع يتاح بعد ما نأكد طلبك ورسوم التوصيل.</p>':''}</div></div>`;
  if($('#payB'))$('#payB').onclick=()=>payNow(d)}
@@ -201,13 +204,13 @@ function viewProduct(it){it.sheen=it.sheen||'matte';const c=CAT[it.sec],cl=coll(
   <div class="opt"><span class="lbl">المقاس</span><div class="sizes" id="sz">${it.s.map((r,i)=>`<button data-i="${i}">${esc(r[0])}</button>`).join('')}${NOCUSTOM[it.cat]?'':'<button data-i="c">مقاس خاص</button>'}</div>
   <div class="cust" id="cust" hidden>${[['W','العرض',1],['D','العمق',2],['H','الارتفاع',3]].map(([k,n,i])=>{const [a,b]=rng(i);return `<label>${n}<input type="range" id="r${k}" min="${a}" max="${b}" step="5"><output id="o${k}"></output> سم</label>`}).join('')}<p class="mut tiny">المقاس الخاص عليه 12% تكلفة تفصيل، ومدة تنفيذه أطول.</p></div>
   <div class="dim" id="dimt"></div></div>
-  <div class="buy"><div><span class="price"><b id="pr"></b> ر.س</span><p class="mut tiny" id="inst"></p></div>
+  <div class="buy"><div><span class="price"><b id="pr"></b> ر.س <s class="was" id="prw"></s>${AUTO?`<em class="offb">خصم ${AUTO}%</em>`:''}</span><p class="mut tiny" id="inst"></p></div>
   <div class="row"><div class="qty"><button id="qm" aria-label="أقل">−</button><output id="qv">1</output><button id="qp" aria-label="أكثر">+</button></div><button class="btn solid grow" id="add">أضف للسلة</button></div><p class="pnote">تُصنع يدويًا بعد تأكيد طلبك وتوصلك خلال 30 إلى 50 يومًا. لا يمكن الإلغاء أو الاسترداد بعد التأكيد. <a href="#policy">السياسات</a></p>
   <a class="btn wa" id="wa" target="_blank" rel="noopener">استفسر عن القطعة على واتساب</a></div></div></div></section>
  ${set.length?`<section class="band alt"><div class="hd"><h2>أكمل طقم ${COLL[cl]}</h2><p class="mut">ثلاث قطع أو أكثر من المجموعة عليها خصم 10% في السلة.</p></div><div class="grid">${set.map(card).join('')}</div></section>`:''}`;
  let q=1;
- const sync=(rebuild=true)=>{const [lab,W,D,H]=dims(it);$('#dimt').innerHTML=dimText(vi(it));$('#pr').textContent=fmt(price(it));
-  $('#inst').textContent=`أو 4 دفعات × ${fmt(price(it)*q/4)} ر.س مع تابي أو تمارا`;$('#finN').textContent=FIN[it.cur].n;
+ const sync=(rebuild=true)=>{const [lab,W,D,H]=dims(it);$('#dimt').innerHTML=dimText(vi(it));$('#pr').textContent=fmt(dp(price(it)));$('#prw').textContent=AUTO?fmt(price(it)):'';
+  $('#inst').textContent=`أو 4 دفعات × ${fmt(dp(price(it))*q/4)} ر.س مع تابي أو تمارا`;$('#finN').textContent=FIN[it.cur].n;
   $$('#sz button').forEach(b=>b.classList.toggle('on',it.custom?b.dataset.i==='c':+b.dataset.i===it.si));
   $$('#fin button').forEach(b=>b.classList.toggle('on',b.dataset.fin===it.cur));$$('#shn button').forEach(b=>b.classList.toggle('on',b.dataset.sh===it.sheen));$('#shN').textContent=SHEEN[it.sheen];$('#cust').hidden=!it.custom;
   if(it.custom)['W','D','H'].forEach(k=>{$('#r'+k).value=it.custom[k];$('#o'+k).textContent=it.custom[k]});
@@ -229,7 +232,7 @@ function viewProduct(it){it.sheen=it.sheen||'matte';const c=CAT[it.sec],cl=coll(
 function viewCart(){const T=totals();
  main().innerHTML=`<section class="band cartv"><h1>سلة الطلب</h1>${CART.length?`<div class="cgrid"><div class="lines">${CART.map((l,i)=>{const it=BY[l.sku],v=Object.assign(Object.create(it),{cur:l.cur,s:[[l.lab,l.W,l.D,l.H]],si:0});
   return `<div class="line">${img(v)}<div><a href="#p-${l.sku}"><b>${esc(it.n)}</b></a><p class="mut tiny">${FIN[l.cur].n}، ${SHEEN[l.sheen]} · ${l.custom?'مقاس خاص ':''}${l.W}×${l.D}×${l.H} سم</p><input class="lnote" data-note="${i}" maxlength="500" placeholder="تخصيص إضافي أو ملاحظة على القطعة (اختياري)" value="${esc(l.note||'')}"><div class="qty sm"><button data-q="${i}" data-d="-1" aria-label="أقل">−</button><output>${l.q}</output><button data-q="${i}" data-d="1" aria-label="أكثر">+</button></div></div><div class="lp"><b>${fmt(l.unit*l.q)}</b> ر.س<button class="x" data-rm="${i}">حذف</button></div></div>`}).join('')}</div>
- <div class="sum"><p><span>المجموع</span><b>${fmt(T.sub)} ر.س</b></p>${T.disc?`<p class="ok"><span>خصم الطقم 10%</span><b>−${fmt(T.disc)} ر.س</b></p>`:''}<p class="tot"><span>الإجمالي</span><b>${fmt(T.tot)} ر.س</b></p><p class="mut tiny">أو 4 دفعات × ${fmt(T.tot/4)} ر.س مع تابي أو تمارا. التوصيل والتركيب يتحدد حسب مدينتك.</p>
+ <div class="sum"><p><span>المجموع</span><b>${fmt(T.sub)} ر.س</b></p>${T.disc?`<p class="ok"><span>خصم الطقم 10%</span><b>−${fmt(T.disc)} ر.س</b></p>`:''}${T.ad?`<p class="ok"><span>خصم لفترة محدودة ${AUTO}%</span><b>−${fmt(T.ad)} ر.س</b></p>`:''}<p class="tot"><span>الإجمالي</span><b>${fmt(T.tot)} ر.س</b></p><p class="mut tiny">أو 4 دفعات × ${fmt(T.tot/4)} ر.س مع تابي أو تمارا. التوصيل والتركيب يتحدد حسب مدينتك.</p>
  <p class="pnote">بإرسال الطلب توافق على <a href="#policy">سياسة التصنيع والتوصيل</a> (30 إلى 50 يومًا) وعلى عدم إمكانية الإلغاء أو الاسترداد بعد تأكيد الطلب.</p>${API?'<a class="btn solid wide" href="#checkout">إتمام الطلب</a>':`<a class="btn solid wide" target="_blank" rel="noopener" href="https://wa.me/${waNum()}?text=${encodeURIComponent('طلب جديد من متجر منجرة\n'+CART.map(l=>`- ${BY[l.sku].n} (${l.sku}) × ${l.q} — ${FIN[l.cur].n}، ${SHEEN[l.sheen]} — ${l.W}×${l.D}×${l.H} سم — ${fmt(l.unit*l.q)} ر.س${l.note?`\n  ملاحظة: ${l.note}`:''}`).join('\n')+`\nالإجمالي: ${fmt(T.tot)} ر.س`)}">أرسل الطلب على واتساب</a>`}<button class="btn wide" id="clr">تفريغ السلة</button></div></div>`
  :`<div class="empty"><p>السلة فاضية.</p><a class="btn solid" href="#shop">تصفح القطع</a></div>`}</section>`;
  main().oninput=e=>{const n=e.target.closest('[data-note]');if(n){CART[+n.dataset.note].note=n.value.slice(0,500);try{localStorage.setItem('mj-cart',JSON.stringify(CART))}catch(x){}}};
@@ -325,7 +328,9 @@ window.addEventListener('hashchange',route);setLight(LIGHT);badge();
 if(new URLSearchParams(location.search).get('pay'))payReturn();else route();
 apiReady.then(a=>{if(a)loadPromo();});
 /* شريط الإعلان: نصه ورابطه ولونه من لوحة المنجرة */
-async function loadPromo(){try{const r=await fetch('/api/settings',{cache:'no-store'});if(!r.ok)return;const{promo:p}=await r.json();
+async function loadPromo(){try{const r=await fetch('/api/settings',{cache:'no-store'});if(!r.ok)return;let{promo:p,auto:au}=await r.json();
+ if(au&&au.pct>0&&new Date(au.until)>new Date()){AUTO=au.pct;const h=location.hash.slice(1);if(!/^(checkout|track)/.test(h))route();
+  if(!(p&&p.on&&p.text))p={on:true,style:'red',text:`خصم ${au.pct}% على كل القطع لفترة محدودة، حتى ${new Date(au.until).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long'})}`,link:'#shop',linkText:'تسوّق الآن'}}
  if(!p||!p.on||!p.text||(p.until&&new Date(p.until+'T23:59:59')<new Date()))return;const k='mj-promo-x:'+p.text;try{if(sessionStorage.getItem(k))return}catch(e){}
  const el=$('#promo');el.className='promo '+(p.style||'gold');$('#promoT').textContent=p.text;const a=$('#promoA');
  if(p.link&&/^(#|https:\/\/)/.test(p.link)){a.href=p.link;a.textContent=p.linkText||'تسوّق الآن';a.hidden=false;if(p.link.startsWith('https://')){a.target='_blank';a.rel='noopener'}}

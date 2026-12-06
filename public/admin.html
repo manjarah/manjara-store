@@ -84,6 +84,11 @@ td{padding:9px 10px;border-top:1px solid var(--bg2);font-size:14px;vertical-alig
 .pv.gold{background:var(--gilt);color:var(--ink)}.pv.green{background:#2F5A47;color:#F4F2EC}.pv.red{background:#8E2A22;color:#fff}.pv.black{background:#121614;color:#E9D9B5}
 .pv i{font-style:normal;font-size:13px;padding:3px 12px;border-radius:999px;background:#fff;color:var(--ink)}
 .sw{display:flex;gap:8px;flex-wrap:wrap}.sw label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:#fff;font-size:13.5px;cursor:pointer}.sw input{width:auto}
+
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat div{background:var(--bg);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--wal)}.stat span{font-size:12.5px;color:var(--mut)}
+.stat .dn b{color:var(--red)}.stat .up b{color:var(--ok)}
+.rule{display:grid;grid-template-columns:auto 80px auto 80px auto;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}.rule input{text-align:center}
+.on-badge{display:inline-block;background:#8E2A22;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px}
 /* أمر التصنيع للطباعة */
 #print{display:none}
 @media print{
@@ -114,6 +119,7 @@ td{padding:9px 10px;border-top:1px solid var(--bg2);font-size:14px;vertical-alig
 <div id="app" hidden>
 <header><img src="logo-light.png" alt=""><h1>الطلبات والتصنيع</h1><span class="sp"></span>
  <span class="live" id="live"><i></i><span>مباشر</span></span>
+ <button class="btn" id="autoB">الخصم التلقائي</button>
  <button class="btn" id="promoB">شريط الإعلان</button>
  <button class="btn" id="notifB" hidden>فعّل التنبيهات</button>
  <button class="btn" id="out">خروج</button></header>
@@ -220,7 +226,7 @@ function drawer(o){const due=o.total+(o.deliveryFee||0)-(o.paidAmount||0),ix=FLO
   <label>حالة الدفع<select id="fPay">${Object.entries(PAY).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
   <label>المبلغ المدفوع (ر.س)<input type="number" min="0" id="fPaid" value="${o.paidAmount||0}" dir="ltr"></label>
   <label>رسوم التوصيل والتركيب (ر.س)<input type="number" min="0" id="fFee" value="${o.deliveryFee||0}" dir="ltr"></label></div>
-  <div class="tot" style="margin-top:10px"><p><span>المجموع</span><b>${fmt(o.sub)}</b></p>${o.disc?`<p><span>خصم الطقم</span><b>−${fmt(o.disc)}</b></p>`:''}<p><span>التوصيل</span><b>${fmt(o.deliveryFee)}</b></p><p class="big"><span>الإجمالي</span><b>${fmt(o.total+(o.deliveryFee||0))} ر.س</b></p><p><span>المتبقي</span><b>${fmt(due)} ر.س</b></p></div>
+  <div class="tot" style="margin-top:10px"><p><span>المجموع</span><b>${fmt(o.sub)}</b></p>${o.disc?`<p><span>خصم الطقم</span><b>−${fmt(o.disc)}</b></p>`:''}${o.autoDisc?`<p><span>خصم تلقائي ${o.autoPct}%</span><b>−${fmt(o.autoDisc)}</b></p>`:''}<p><span>التوصيل</span><b>${fmt(o.deliveryFee)}</b></p><p class="big"><span>الإجمالي</span><b>${fmt(o.total+(o.deliveryFee||0))} ر.س</b></p><p><span>المتبقي</span><b>${fmt(due)} ر.س</b></p></div>
   ${(o.payments||[]).length?`<p class="mut tiny">مدفوعات إلكترونية: ${o.payments.map(p=>`${fmt(p.amount)} ر.س (${esc(p.method)}) ${dAr(p.at)}`).join('، ')}</p>`:''}
   <div class="acts" style="margin-top:10px"><button class="btn solid" id="svPay">حفظ الدفع</button></div></div>
  <div class="sec"><h3>العميل</h3><dl class="spec"><dt>الاسم</dt><dd>${esc(o.customer.name)}</dd><dt>الجوال</dt><dd dir="ltr" style="text-align:right">+${esc(o.customer.phone)}</dd><dt>المدينة</dt><dd>${esc(o.customer.city)}${o.customer.district?' — '+esc(o.customer.district):''}</dd><dt>العنوان</dt><dd>${esc(o.customer.address||'—')}</dd>${o.preferred?`<dt>وقت التوصيل</dt><dd>${esc(o.preferred)}</dd>`:''}${o.customer.email?`<dt>البريد</dt><dd>${esc(o.customer.email)}</dd>`:''}</dl>
@@ -278,6 +284,31 @@ $('#promoB').onclick=async()=>{let p={};try{p=(await api('admin/settings')).prom
  const close=()=>{$('#drawer').innerHTML=''};$('#cl').onclick=close;$('#dr').onclick=e=>{if(e.target.id==='dr')close()};
  $('#pSave').onclick=async()=>{const link=$('#pL').value==='custom'?$('#pC').value.trim():$('#pL').value;
   try{await api('admin/settings',{method:'PUT',body:JSON.stringify({promo:{on:$('#pOn').checked,text:$('#pT').value,link,linkText:$('#pBt').value,until:$('#pU').value,style:($('#pS input:checked')||{}).value}})});toast($('#pOn').checked?'انحفظ الإعلان ويظهر في المتجر خلال دقيقة':'انحفظ، والشريط مخفي');close()}catch(x){toast(x.message)}}};
+
+
+/* الخصم التلقائي حسب المبيعات */
+$('#autoB').onclick=()=>autoPanel();
+async function autoPanel(res){let d;try{d=res||await api('admin/auto')}catch(x){toast(x.message);return}const a=d.auto,L=d.live;
+ const r=[...a.rules].sort((x,y)=>x.drop-y.drop);while(r.length<2)r.push({drop:'',pct:''});
+ const chg=L.drop===null?'—':(L.drop>0?`نزول ${L.drop}%`:`ارتفاع ${Math.abs(L.drop)}%`);
+ const why=L.weeks<1?'المتجر جديد: يحتاج أسبوعين من الطلبات على الأقل حتى يقارن.':L.baseOrders<a.minBaselineOrders?`عدد الطلبات في فترة المقارنة (${L.baseOrders}) أقل من الحد المطلوب (${a.minBaselineOrders})، فما يتخذ قرار.`:'';
+ $('#drawer').innerHTML=`<div class="dr" id="dr"><div class="pn" role="dialog" aria-label="الخصم التلقائي"><div class="hd"><div><h2>الخصم التلقائي</h2><p class="mut tiny">يقارن مبيعات آخر 7 أيام بمتوسط الأسابيع الأربعة اللي قبلها كل ليلة، ويفعّل خصمًا على كل القطع إذا نزلت المبيعات.</p></div><button class="x" id="cl" aria-label="إغلاق">×</button></div>
+ <div class="sec"><h3>الوضع الحالي</h3>${d.active?`<p><span class="on-badge">خصم ${a.active.pct}% فعّال</span> <span class="mut tiny">حتى ${dAr(a.active.until)} — تفعّل لما نزلت المبيعات ${a.active.drop}%</span></p>`:`<p class="mut">ما فيه خصم تلقائي فعّال الحين.</p>`}
+  <div class="stat"><div><b>${fmt(L.curRev)}</b><span>مبيعات آخر 7 أيام (${L.curOrders} طلب)</span></div><div><b>${L.weeks?fmt(L.baseRev):'—'}</b><span>المتوسط الأسبوعي قبلها${L.weeks?` (${L.weeks} أسابيع)`:''}</span></div><div class="${L.drop>0?'dn':'up'}"><b>${chg}</b><span>التغير</span></div></div>
+  ${why?`<p class="note" style="margin-top:10px">${why}</p>`:''}</div>
+ <div class="sec"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="aOn" style="width:auto" ${a.enabled?'checked':''}> تشغيل الخصم التلقائي</label></div>
+ <div class="sec"><h3>القواعد</h3>${r.map((x,i)=>`<div class="rule"><span>إذا نزلت المبيعات</span><input type="number" min="1" max="95" id="rd${i}" value="${x.drop}" dir="ltr"><span>% أو أكثر ← خصم</span><input type="number" min="1" max="60" id="rp${i}" value="${x.pct}" dir="ltr"><span>%</span></div>`).join('')}
+  <div class="grid2" style="margin-top:10px"><label>مدة الخصم (أيام)<input type="number" min="1" max="30" id="aDur" value="${a.durationDays}" dir="ltr"></label><label>أعلى خصم مسموح %<input type="number" min="1" max="60" id="aMax" value="${a.maxPct}" dir="ltr"></label>
+  <label>أقل عدد طلبات للمقارنة<input type="number" min="1" max="100" id="aMin" value="${a.minBaselineOrders}" dir="ltr"></label></div>
+  <p class="mut tiny" style="margin-top:8px">تأكد إن أعلى خصم ما ينزل السعر تحت تكلفة التصنيع. الخصم ينطبق على الطلبات الجديدة فقط، ويظهر للعميل في الأسعار وشريط أعلى المتجر.</p></div>
+ <div class="acts" style="margin-top:14px"><button class="btn solid" id="aSave">حفظ</button><button class="btn" id="aRun">افحص المبيعات الحين</button>${d.active?'<button class="btn" id="aStop" style="border-color:var(--red);color:var(--red)">أوقف الخصم الحالي</button>':''}</div>
+ ${(a.log||[]).length?`<div class="sec"><h3>السجل</h3><ul class="hist">${a.log.map(l=>`<li><time>${dtAr(l.at)}</time><span>${esc(l.msg)}</span></li>`).join('')}</ul></div>`:''}
+ </div></div>`;
+ const close=()=>{$('#drawer').innerHTML=''};$('#cl').onclick=close;$('#dr').onclick=e=>{if(e.target.id==='dr')close()};
+ const body=()=>({enabled:$('#aOn').checked,durationDays:+$('#aDur').value,maxPct:+$('#aMax').value,minBaselineOrders:+$('#aMin').value,rules:[0,1].map(i=>({drop:+$('#rd'+i).value,pct:+$('#rp'+i).value})).filter(x=>x.drop&&x.pct)});
+ const send=async(extra,msg)=>{try{const r=await api('admin/auto',{method:'PUT',body:JSON.stringify({...body(),...extra})});toast(r.change||msg);autoPanel(r)}catch(x){toast(x.message)}};
+ $('#aSave').onclick=()=>send({},'انحفظت الإعدادات');$('#aRun').onclick=()=>send({run:true},'تم الفحص: ما يحتاج تغيير');
+ if($('#aStop'))$('#aStop').onclick=()=>{if(confirm('توقف الخصم الحالي؟'))send({stop:true},'انوقف الخصم')}}
 
 if(TOKEN)start();else $('#login').hidden=false;
 </script>

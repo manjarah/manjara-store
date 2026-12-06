@@ -2,6 +2,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import CAT from './lib/catalog.mjs';
 import { getStore } from './lib/blobs.mjs';
+import { DEFAULT_AUTO, loadOrders, salesStats, isActive, evaluate } from './lib/auto.mjs';
 
 export const config = { path: '/api/*' };
 
@@ -37,7 +38,7 @@ function unitPrice(it, W, D, H, fin, custom) {
 const collOf = it => { const w = it.e.split(' ')[0]; return CAT.coll[w] ? w : null; };
 const rng = (it, k) => { const v = it.s.map(r => r[k]); return [Math.max(20, Math.round(Math.min(...v) * 0.8 / 5) * 5), Math.round(Math.max(...v) * 1.25 / 5) * 5]; };
 
-function buildLines(input) {
+function buildLines(input, autoPct = 0) {
   if (!Array.isArray(input) || !input.length || input.length > 30) throw new Error('السلة فاضية أو كبيرة جدًا');
   const lines = input.map(l => {
     const it = CAT.items[l.sku];
@@ -73,7 +74,8 @@ function buildLines(input) {
   let sub = 0, disc = 0;
   lines.forEach(l => { sub += l.total; if (l.coll && byC[l.coll].size >= 3) disc += l.total * 0.1; });
   disc = Math.round(disc);
-  return { lines, sub, disc, total: sub - disc };
+  const autoDisc = autoPct ? Math.round((sub - disc) * autoPct / 100) : 0;
+  return { lines, sub, disc, autoPct: autoDisc ? autoPct : 0, autoDisc, total: sub - disc - autoDisc };
 }
 
 /* ---------- التخزين ---------- */
@@ -180,7 +182,7 @@ const publicView = o => ({
   no: o.no, status: o.status, statusName: STATUS[o.status], createdAt: o.createdAt, confirmedAt: o.confirmedAt,
   dueDate: o.dueDate, history: o.history.filter(h => h.status).map(h => ({ status: h.status, name: STATUS[h.status], at: h.at })),
   lines: o.lines.map(({ sku, name, size, W, D, H, finName, sheenName, q, total, fin }) => ({ sku, name, size, W, D, H, finName, sheenName, q, total, fin })),
-  sub: o.sub, disc: o.disc, total: o.total, deliveryFee: o.deliveryFee || 0, pay: o.pay, payName: PAY[o.pay], paidAmount: o.paidAmount || 0, due: due(o),
+  sub: o.sub, disc: o.disc, autoPct: o.autoPct || 0, autoDisc: o.autoDisc || 0, total: o.total, deliveryFee: o.deliveryFee || 0, pay: o.pay, payName: PAY[o.pay], paidAmount: o.paidAmount || 0, due: due(o),
   canPay: !!env('MOYASAR_PUBLISHABLE_KEY') && ['confirmed', 'production', 'finishing', 'ready'].includes(o.status) && due(o) > 0,
 });
 
@@ -198,7 +200,9 @@ export default async (req) => {
     /* إعدادات عامة يقرأها المتجر (شريط الإعلان) */
     if (path === 'settings' && m === 'GET') {
       const { data } = await store().getJSON('meta-settings');
-      return new Response(JSON.stringify({ promo: data?.promo || null }), {
+      const au = data?.auto;
+      const auto = isActive(au) ? { pct: au.active.pct, until: au.active.until } : null;
+      return new Response(JSON.stringify({ promo: data?.promo || null, auto }), {
         headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=30' },
       });
     }
@@ -214,9 +218,11 @@ export default async (req) => {
       if (!/^9665\d{8}$/.test(phone)) return bad('رقم الجوال غير صحيح، اكتبه مثل 05XXXXXXXX');
       if (clean(c.city, 60).length < 2) return bad('اختر المدينة');
       if (!b.agree) return bad('لازم توافق على السياسات');
-      let built;
-      try { built = buildLines(b.lines); } catch (e) { return bad(e.message); }
       const s = store();
+      const { data: st } = await s.getJSON('meta-settings');
+      const autoPct = isActive(st?.auto) ? st.auto.active.pct : 0;
+      let built;
+      try { built = buildLines(b.lines, autoPct); } catch (e) { return bad(e.message); }
       const no = await nextNumber(s);
       const now = new Date();
       const o = {
@@ -288,6 +294,31 @@ export default async (req) => {
           out.push(...part.filter(Boolean));
         }
         return json({ orders: out, statuses: STATUS, pays: PAY, sheens: SHEEN, now: new Date().toISOString() });
+      }
+      /* الخصم التلقائي */
+      if (path === 'admin/auto' && m === 'GET') {
+        const { data } = await s.getJSON('meta-settings');
+        const auto = { ...DEFAULT_AUTO, ...(data?.auto || {}) };
+        return json({ auto, live: salesStats(await loadOrders(s)), active: isActive(auto) });
+      }
+      if (path === 'admin/auto' && (m === 'PUT' || m === 'POST')) {
+        const b = await req.json().catch(() => ({}));
+        for (let i = 0; i < 6; i++) {
+          const { data, etag } = await s.getJSON('meta-settings');
+          let auto = { ...DEFAULT_AUTO, ...(data?.auto || {}) };
+          if (b.enabled !== undefined) auto.enabled = !!b.enabled;
+          if (Array.isArray(b.rules)) auto.rules = b.rules.slice(0, 4).map(r => ({ drop: Math.max(1, Math.min(95, Math.round(+r.drop || 0))), pct: Math.max(1, Math.min(60, Math.round(+r.pct || 0))) })).filter(r => r.drop && r.pct);
+          if (b.minBaselineOrders !== undefined) auto.minBaselineOrders = Math.max(1, Math.min(100, Math.round(+b.minBaselineOrders || 1)));
+          if (b.durationDays !== undefined) auto.durationDays = Math.max(1, Math.min(30, Math.round(+b.durationDays || 7)));
+          if (b.maxPct !== undefined) auto.maxPct = Math.max(1, Math.min(60, Math.round(+b.maxPct || 30)));
+          let change = null;
+          if (b.stop) { auto.active = null; change = 'أوقفت المنجرة الخصم الحالي يدويًا'; auto.log = [{ at: new Date().toISOString(), msg: change }, ...(auto.log || [])].slice(0, 30); }
+          if (b.run) ({ auto, change } = evaluate(auto, salesStats(await loadOrders(s))));
+          const next = { ...(data || {}), auto };
+          const ok = data ? await s.setJSON('meta-settings', next, { onlyIfMatch: etag }) : await s.setJSON('meta-settings', next, { onlyIfNew: true });
+          if (ok) return json({ auto, change, live: salesStats(await loadOrders(s)), active: isActive(auto) });
+        }
+        return bad('تعذر الحفظ، حاول مرة ثانية', 409);
       }
       if (path === 'admin/settings' && m === 'GET') {
         const { data } = await s.getJSON('meta-settings');
