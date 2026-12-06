@@ -11,6 +11,9 @@ ALL.forEach(it=>{if(it.cat==='chair'||it.cat==='sideset')return;
  if(it.cat==='bed')it.s=it.s.filter(r=>/^(120|160|180)×/.test(r[0]));
  else it.s=[120,160,180].map(w=>{const r=it.s.reduce((a,b)=>Math.abs(b[1]-w)<Math.abs(a[1]-w)?b:a);return[w+' سم',w,r[2],r[3]]});
  it.si=Math.min(it.si,it.s.length-1)});
+/* الارتفاعات حسب صور القطع (الرسومات التنفيذية الإصدار 2): ارتفاع المقاس الأوسط بالسم، وباقي المقاسات بنفس النسبة */
+const HFIX={"MJ-VAN-01":183,"MJ-VAN-02":224,"MJ-VAN-03":186,"MJ-VAN-04":144,"MJ-VAN-05":223,"MJ-CON-01":266,"MJ-CON-02":230,"MJ-CON-04":286,"MJ-CON-05":228,"MJ-CTB-01":92,"MJ-CTB-02":67,"MJ-CTB-03":71,"MJ-CTB-04":68,"MJ-STS-01":61,"MJ-STS-03":56,"MJ-STS-04":41,"MJ-STS-05":68,"MJ-BED-01":140,"MJ-BED-02":142,"MJ-BED-03":117,"MJ-BED-04":174,"MJ-BED-05":120,"MJ-WRD-01":202,"MJ-WRD-02":168,"MJ-WRD-03":197,"MJ-WRD-04":154,"MJ-WRD-05":135,"MJ-DSK-02":142,"MJ-DSK-03":101,"MJ-DSK-04":157,"MJ-DSK-05":80,"MJ-DSP-01":270,"MJ-DSP-02":194,"MJ-DSP-03":272,"MJ-DSP-04":260,"MJ-DSP-05":218,"MJ-TVU-01":78,"MJ-TVU-02":58,"MJ-TVU-03":56,"MJ-TVU-04":48,"MJ-TVU-05":48,"MJ-CFC-01":205,"MJ-CFC-02":146,"MJ-CFC-03":193,"MJ-CFC-04":198,"MJ-CFC-05":248,"MJ-PUF-03":38,"MJ-PUF-05":47,"MJ-MVAN-05":197,"MJ-MCON-01":218,"MJ-MCON-02":198,"MJ-MCON-03":191,"MJ-MCON-04":222,"MJ-MCON-05":172,"MJ-MCTB-02":57,"MJ-MCTB-04":56,"MJ-MSTS-01":64,"MJ-MSTS-05":69,"MJ-MDSK-02":82,"MJ-MDSP-03":190,"MJ-MDSP-05":185,"MJ-MVCH-02":51,"MJ-MVCH-04":42,"MJ-MCFC-01":195,"MJ-MCFC-02":168,"MJ-MCFC-04":185,"MJ-MCFC-05":186,"MJ-MPUF-02":35};
+ALL.forEach(it=>{const h=HFIX[it.sku];if(!h)return;const m=it.s[Math.floor((it.s.length-1)/2)][3];it.s=it.s.map(r=>[r[0],r[1],r[2],Math.round(r[3]*h/m)])});
 const LIGHTS={
  warm:{n:'أصفر',k:'3000K',hint:'لمبة صفراء دافئة — مكتوب على كرتونها 2700 إلى 3000K',c:'#ffcf9e',bg:'#f4e4cd'},
  cream:{n:'كريمي',k:'4000K',hint:'أبيض دافئ — مكتوب على كرتونها 3500 إلى 4500K',c:'#ffe7cf',bg:'#f8efe3'},
